@@ -41,7 +41,7 @@ export default function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Selected work"
-      intro="Recent work in banking and payments at ANZ, plus earlier data and machine learning platforms."
+      intro="Recent work in banking and payments, plus earlier data and machine learning platforms."
     >
       <div className="projects__grid">
         {projects.map((project) => (

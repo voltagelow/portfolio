@@ -166,7 +166,7 @@ const experience = [
 const projects = [
   {
     title: "Customer Refund Platform",
-    company: "ANZ",
+    company: "Banking",
     status: "In progress",
     featured: true,
     icon: "payments",
@@ -181,7 +181,7 @@ const projects = [
   },
   {
     title: "AI-Assisted Engineering Standards",
-    company: "ANZ",
+    company: "Banking",
     icon: "ai",
     problem: "AI coding assistants produce inconsistent, hard-to-review code without guardrails.",
     solution:
