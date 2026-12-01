@@ -13,7 +13,7 @@ function seoHead() {
     "@type": "Person",
     name: site.name,
     url: site.url,
-    image: new URL(`${hero.photo.base}-800.jpg`, site.url).href,
+    image: new URL(`${hero.photo.base}-578.jpg`, site.url).href,
     jobTitle: experience[0].role,
     worksFor: { "@type": "Organization", name: experience[0].company },
     address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
