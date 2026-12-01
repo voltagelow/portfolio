@@ -29,6 +29,13 @@ const photos = [
     crop: { left: 6, top: 16, width: 566, height: 707 },
     widths: [400, 566],
   },
+  {
+    // Project screenshot: 2x capture of the live site, square crop around the app mock-up
+    src: "assets-src/mindbodymeal-source.png",
+    name: "mindbodymeal",
+    crop: { left: 1440, top: 230, width: 1180, height: 1180 },
+    widths: [560, 1000],
+  },
 ];
 const headshot = photos[0];
 

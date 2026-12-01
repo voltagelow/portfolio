@@ -180,6 +180,32 @@ const projects = [
     links: [],
   },
   {
+    title: "MindBodyMeal",
+    company: "Personal project",
+    status: "Live",
+    featured: true,
+    icon: "health",
+    image: {
+      base: "/images/mindbodymeal",
+      widths: [560, 1000],
+      width: 1000,
+      height: 1000,
+      alt: "MindBodyMeal app: daily calorie ring, protein, carbs and fat progress, and a voice-logged meal",
+    },
+    problem:
+      "Calorie and fitness trackers usually make you search a food database or scan barcodes for every meal, and most require an account.",
+    solution:
+      "I'm building a voice-first nutrition and fitness companion. Say what you ate and it logs calories and macros, sets targets from your body, activity and goal, builds a daily meal and workout plan, and answers questions through a coach chat.",
+    impact:
+      "Live and free at mindbodymeal.com, with no sign-up and no ads. Data stays on the user's device.",
+    // TODO: add the tech stack you used, e.g. ["React", "TypeScript", ...]
+    tech: [],
+    links: [
+      { label: "Live site", href: "https://mindbodymeal.com/" },
+      { label: "Try the demo", href: "https://mindbodymeal.com/app?demo=1" },
+    ],
+  },
+  {
     title: "AI-Assisted Engineering Standards",
     company: "Banking",
     icon: "ai",
