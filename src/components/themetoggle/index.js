@@ -3,18 +3,33 @@ import { WiMoonAltWaningCrescent4 } from "react-icons/wi";
 
 
 const Themetoggle = () => {
-  const [theme, settheme] = useState(localStorage.getItem("theme"));
-  const themetoggle = () => {
-    settheme(theme === "dark" ? "light" : "dark");
-  };
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem("theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme ); 
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // The selected theme still works for this visit when storage is unavailable.
+    }
   }, [theme]);
+
   return (
-    <div className="nav_ac" onClick={themetoggle}>
+    <button
+      className="theme-toggle nav_ac"
+      type="button"
+      onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+    >
       <WiMoonAltWaningCrescent4 />
-    </div>
+    </button>
   );
 };
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./style.css";
 import { VscGrabber, VscClose } from "react-icons/vsc";
 import { Link } from "react-router-dom";
@@ -6,12 +6,23 @@ import { logotext ,socialprofils } from "../content_option";
 import Themetoggle from "../components/themetoggle";
 
 const Headermain = () => {
-  const [isActive, setActive] = useState("false");
+  const [isActive, setActive] = useState(false);
 
-  const handleToggle = () => {
-    setActive(!isActive);
-    document.body.classList.toggle("ovhidden");
-  };
+  useEffect(() => {
+    document.body.classList.toggle("ovhidden", isActive);
+    if (!isActive) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setActive(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.classList.remove("ovhidden");
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isActive]);
+
+  const handleToggle = () => setActive((current) => !current);
 
   return (
     <>
@@ -22,14 +33,14 @@ const Headermain = () => {
           </Link>
           <div className="d-flex align-items-center">
           <Themetoggle />
-          <button className="menu__button  nav_ac" onClick={handleToggle}>
-            {!isActive ? <VscClose /> : <VscGrabber />}
+          <button className="menu__button nav_ac" onClick={handleToggle} aria-label={isActive ? "Close navigation" : "Open navigation"} aria-expanded={isActive} aria-controls="site-navigation">
+            {isActive ? <VscClose /> : <VscGrabber />}
           </button>
           
           </div>
         </div>
 
-        <div className={`site__navigation ${!isActive ? "menu__opend" : ""}`}>
+        <div id="site-navigation" className={`site__navigation ${isActive ? "menu__opend" : ""}`}>
           <div className="bg__menu h-100">
             <div className="menu__wrapper">
               <div className="menu__container p-3">
@@ -39,6 +50,9 @@ const Headermain = () => {
                   </li>
                   <li className="menu_item">
                     <Link  onClick={handleToggle} to="/portfolio" className="my-3"> Portfolio</Link>
+                  </li>
+                  <li className="menu_item">
+                    <Link  onClick={handleToggle} to="/journey" className="my-3"> Journey</Link>
                   </li>
                   <li className="menu_item">
                   <Link onClick={handleToggle} to="/about" className="my-3">About</Link>
@@ -52,11 +66,10 @@ const Headermain = () => {
           </div>
           <div className="menu_footer d-flex flex-column flex-md-row justify-content-between align-items-md-center position-absolute w-100 p-3">
             <div className="d-flex">
-            <a href={socialprofils.facebook}>Facebook</a>
-            <a href={socialprofils.github}>Github</a>
-            <a href={socialprofils.twitter}>Twitter</a>
+            {socialprofils.github && <a href={socialprofils.github} target="_blank" rel="noreferrer">GitHub</a>}
+            {socialprofils.linkedin && <a href={socialprofils.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
             </div>
-            <p className="copyright m-0">copyright __ {logotext}</p>
+            <p className="copyright m-0">© {new Date().getFullYear()} {logotext}</p>
           </div>
         </div>
       </header>

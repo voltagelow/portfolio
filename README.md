@@ -1,38 +1,31 @@
 ### Description
 
-A simple portfolio template for developer/designers built with React. 
-
-### [live preview](https://ubaimutl.github.io/react-portfolio/)
-
-[![react portfoiio](src/assets/images/react%20portfolio%20gif.gif)](https://ubaimutl.github.io/react-portfolio/)
+Personal portfolio for Shubham Joshi, covering full stack engineering, data platforms, cloud delivery, selected projects, and contact details.
 
 ### Features
 
-- Fully Responsive
-- Multi-Page Layout
-- Contact Form With EmailJs
-- React-Bootstrap
-- Edit Content From One Place
+- Responsive multi-page layout
+- Dark and light themes
+- Contact form powered by EmailJS when configured
+- Portfolio content in `src/content_option.js`
 
 ### Setup
 
-Get the code
+Install dependencies in the project directory:
 
-<pre>git clone https://github.com/ubaimutl/react-portfolio.git</pre>
- 
-Install required dependencies
-
-<pre>yarn install</pre>
+<pre>npm install</pre>
 
 
 Start the server
 
-<pre>yarn start</pre>
+<pre>npm start</pre>
 
 ### More
 
-Modify pages content in  `src/content_option.js`.
+Configure the contact form with `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, and `REACT_APP_EMAILJS_PUBLIC_KEY` in `.env.local` (ignored by Git). The form explains when these values are missing and shows the direct email address as a fallback.
 
-### Thanks
+For GitHub Pages deployment, `predeploy` creates a `404.html` fallback so client-side routes can load on direct visits.
 
-If you like this portfolio template don't forget give it a ⭐ 
+### Deployment
+
+The `predeploy` script builds the site and creates a `404.html` fallback for GitHub Pages. The `deploy` script uses `npx` to fetch `gh-pages` when needed. Configure the repository’s Pages source and public URL to match the chosen domain before deploying.

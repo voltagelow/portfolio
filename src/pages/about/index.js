@@ -32,12 +32,18 @@ export const About = () => {
           <Col lg="7" className="d-flex align-items-center">
             <div>
               <p>{dataabout.aboutme}</p>
+              <div className="about-details">
+                {dataabout.details.map((detail) => (
+                  <p key={detail.label}><strong>{detail.label}</strong><span>{detail.value}</span></p>
+                ))}
+              </div>
+              <a className="cv-download" href={dataabout.cvUrl} target="_blank" rel="noreferrer">Download CV</a>
             </div>
           </Col>
         </Row>
         <Row className=" sec_sp">
           <Col lg="5">
-            <h3 className="color_sec py-4">Work Timline</h3>
+            <h3 className="color_sec py-4">Work Timeline</h3>
           </Col>
           <Col lg="7">
             <table className="table caption-top">
@@ -80,8 +86,8 @@ export const About = () => {
           </Col>
         </Row>
         <Row className="sec_sp">
-          <Col lang="5">
-            <h3 className="color_sec py-4">services</h3>
+          <Col lg="5">
+            <h3 className="color_sec py-4">Services</h3>
           </Col>
           <Col lg="7">
             {services.map((data, i) => {
