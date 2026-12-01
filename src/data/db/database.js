@@ -4,12 +4,12 @@ const database = {
   information: {
     name: "Shubham Joshi",
     aboutContent:
-      "I build scalable applications and data platforms for financial services. My experience spans cloud infrastructure, backend engineering, big data, and delivery. I currently work at ANZ as a Full Stack Engineer.",
+      "Full Stack Engineer at ANZ with 10+ years of experience taking business problems from discovery through secure production delivery across applications, data, cloud, DevOps, and machine learning.",
     phone: "",
     nationality: "Indian",
     language: "English, Hindi",
     email: "joshi.shubham82@yahoo.com",
-    address: "Bangalore, India",
+    address: "Bengaluru, India",
     freelanceStatus: "Available",
     socialLinks: {
       facebook: "",
@@ -64,30 +64,11 @@ const database = {
   }
   ],
   skills: [
-    {
-      title: "Python",
-      value: 90,
-    },
-    {
-      title: "Java",
-      value: 80,
-    },
-    {
-      title: "PySpark",
-      value: 70,
-    },
-    {
-      title: "Java Spring Boot",
-      value: 80,
-    },
-    {
-      title: "React",
-      value: 60,
-    },
-    {
-      title: "SQL",
-      value: 70,
-    },
+    "Java", "Spring Boot", "Python", "FastAPI", "React", "TypeScript",
+    "AWS", "GCP", "OpenShift", "Kubernetes", "Terraform", "CI/CD",
+    "Microservices", "Cloud Migration", "System Integration", "Application Security",
+    "Apache Spark", "PySpark", "Apache NiFi", "Airflow", "Apache Beam", "Ansible",
+    "Machine Learning", "Stakeholder Management",
   ],
   portfolios: [
     {
@@ -119,74 +100,68 @@ const database = {
     workingExperience: [
       {
         id: 1,
-        year: "2021 - Present",
+        year: "Jun 2021 - Present",
         position: "Full Stack Engineer",
-        company: "ANZ Company",
+        company: "ANZ",
         details:
-          `• Collaborated with the product and business team to understand requirements and business specifications about application, analytics and risk
-           • Built Backend/Hadoop component for internal payment application.
-           • CI/CD pipelines using Bamboo.
-           • Used Kubernetes for deploying frontend/backend to openshift and helm charts for
-             packaging.
-           • Used pyspark for writing complex batch processing jobs and oozie coordinators for
-             orchestration.
-           • SAMl and ADFS integration for SSO and authentication.`
+          `• Partner with business and operations teams to turn manual, legacy processes into secure digital products.
+           • Own delivery end to end, from discovery and solution design through implementation and deployment.
+           • Build full stack applications and REST APIs with Java, Spring Boot, Python, FastAPI, React, and TypeScript.
+           • Integrate enterprise and legacy systems, including Hadoop and Spark data platforms, messaging, and identity providers.
+           • Migrate on-premise workloads to AWS and deploy on GCP and Red Hat OpenShift using Docker, Kubernetes, and Helm.
+           • Automate infrastructure and releases with Terraform, GitHub Actions, and Bamboo; apply SSO, OAuth 2.0, secrets management, and encryption.`
       },
       {
         id: 2,
-        year: "2019 - 2021",
-        position: "Data Engineer at Capgemini Invent",
-        company: "Client: SessionM - a customer engagement and loyalty platform",
+        year: "Apr 2019 - May 2021",
+        position: "Data Engineer",
+        company: "Capgemini Invent",
         details:
-          `• Developed ETL pipelines for massive data transformation using Apache NIFI
-           • Developed highly scalable API on AWS lambda leveraging Dynamo DB, Athena
-           • Built schedulers to pull incremental data from various clients into our platform
-           • Python script to generate reports, analysis`
+          `• Designed and maintained fault-tolerant ETL pipelines in Apache NiFi across multiple platforms.
+           • Built Python and Ruby transformations for JSON, CSV, and text data used in analytics and reporting.
+           • Added automated tests to large-scale ingestion workflows to improve data quality and reliability.`
       },
       {
         id: 3,
-        year: "2017 - 2019",
-        position: "Data/Machine learning Engineer",
+        year: "Sep 2017 - Apr 2019",
+        position: "Data Engineer",
         company: "Hudson Data",
         details:
-          `<strong>Data Engineering
-          • Developed ETL pipeline for both streaming and batch processing using Apache BEAM, Airflow, Spark-Streaming, PySpark
-          • Developed and hosted APIs for credit report parsing on Google's App Engine.
-          • Created, scheduled, monitored data migration workflows using Apache Airflow
-          <strong>Machine Learning
-          • Feature Selection -> Used a variety of techniques such as forward selection, Genetic Algorithm, variable importance from a model on H2O AI
-          • Building Models -> Build Decision trees,GBM, GLM, Random Forest, XG Boost, using python API for H2O and H2O Flow
-          • Model Tuning -> Using Grid Search in GBM to tune
-          • Model Monitoring -> Various techniques like PSI, KS, IV, AUC to check model &
-          population stability
-          • Visualization -> Used DOMO for creating various reports and model monitoring`,
+          `• Built batch and streaming pipelines with Apache Beam, Airflow, Spark Streaming, and PySpark.
+           • Developed Python APIs on Google App Engine for credit report parsing and automated data migrations.
+           • Built and tuned GBM, XGBoost, Random Forest, and GLM models with H2O; monitored performance using PSI, KS, IV, and AUC.
+           • Created DOMO dashboards to track model performance.`
       },
-      {id: 4,
-        year: "2016 - 2017",
-        position: "DevOps Engineer ",
+      {
+        id: 4,
+        year: "Jul 2016 - Sep 2017",
+        position: "DevOps Engineer",
         company: "Overcart",
         details:
-          `
-          • Develop scripts to automate deployment, administration, and monitoring of this large scale Linux environment
-          • Ansible playbook for code deployment and Tower for managing inventory/resources
-          • Setup company-wide used reporting module on Metabase and Nginx/Application log visualization on Kibana
-          • Setting up auto scaling groups , alarms and alerts, AWS Lambda and APIGateway for micro services
-          • Significant Cost and Resource Optimization
-          • Datapipelines for migrating data from various sources to datawarehouse for reporting
-          • Developed various Reports/Dashboards on top it for different departments
-          `
-
-
+          `• Automated deployment and operations for large Linux environments running on AWS.
+           • Managed deployments with Ansible and Ansible Tower; configured monitoring with Kibana and reporting with Metabase.
+           • Operated Auto Scaling, alarms, AWS Lambda, and API Gateway; optimized cloud costs and resource use.
+           • Built data pipelines into a central warehouse for reporting.`
+      },
+      {
+        id: 5,
+        year: "Jul 2015 - Jul 2016",
+        position: "Database Administrator",
+        company: "S&P Global Market Intelligence",
+        details:
+          `• Tuned SQL queries and ran load tests to maintain database performance under heavy traffic.
+           • Managed replication, backups, audit logs, and disaster recovery across environments.
+           • Built an incident management tool to replace manual spreadsheet tracking and established application performance baselines.`
       }
     ],
     educationExperience: [
       {
         id: 1,
         year: "2011 - 2015",
-        graduation: "Bachelors in technology, Computer Science",
-        university: "IIIT JABALPUR",
+        graduation: "Bachelor of Technology, Computer Science",
+        university: "Indian Institute of Information Technology, Design and Manufacturing, Jabalpur",
         details:
-          "CGPA : 7.8",
+          "",
       }
     ],
     courses: [],
@@ -199,7 +174,7 @@ const database = {
       github: "https://github.com/voltagelow",
       linkedin: "https://www.linkedin.com/in/shubham-joshi92/",
     },
-    address: "Bangalore, India",
+    address: "Bengaluru, India",
   },
 };
 

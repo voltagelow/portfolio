@@ -1,9 +1,7 @@
 import axios from "axios";
 import React, { Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
-import TrackVisibility from "react-on-screen";
 import Layout from "../components/Layout";
-import Progress from "../components/Progress";
 import Resume from "../components/Resume";
 import Sectiontitle from "../components/Sectiontitle";
 import Smalltitle from "../components/Smalltitle";
@@ -39,15 +37,13 @@ function Resumes() {
             <Sectiontitle title="My Skills" />
             <div className="mi-skills">
               <div className="row mt-30-reverse">
-                {skills.map((skill) => (
-                  <TrackVisibility
-                    once
-                    className="col-lg-6 mt-30"
-                    key={skill.title}
-                  >
-                    <Progress title={skill.title} percentage={skill.value} />
-                  </TrackVisibility>
-                ))}
+                <div className="col-12 mt-30">
+                  <ul className="mi-skill-tags" aria-label="Technical and professional skills">
+                    {skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
