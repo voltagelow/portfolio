@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#08080b"/>
-  <path d="M18 15h8v22a6 6 0 0 0 12 0V15h8v22a14 14 0 0 1-28 0z" fill="#a6ffcb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14.08" fill="#10121b"/>
+  <text x="50%" y="50%" dy="0.35em" text-anchor="middle" fill="#2dd4bf"
+    font-family="Helvetica Neue, Arial, sans-serif" font-weight="700"
+    font-size="29.44" letter-spacing="-1.28">SJ</text>
 </svg>
