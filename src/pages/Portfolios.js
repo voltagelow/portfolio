@@ -37,16 +37,16 @@ function Portfolios() {
   return (
     <Layout>
       <Helmet>
-        <title>Portfolios</title>
+          <title>Selected Projects | Shubham Joshi</title>
         <meta
           name="description"
-          content="Portfolios Page"
+          content="Selected projects in financial services, data engineering, analytics, and cloud delivery."
         />
       </Helmet>
       <Suspense fallback={<Spinner />}>
         <div className="mi-about mi-section mi-padding-top mi-padding-bottom">
           <div className="container">
-            <Sectiontitle title="Portfolios" />
+            <Sectiontitle title="Selected Projects" />
             {<PortfoliosView portfolios={currentPortfolios} />}
             {!(portfolios.length > portfoliosPerPage) ? null : (
               <Pagination

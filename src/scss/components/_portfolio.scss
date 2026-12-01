@@ -1,116 +1,52 @@
-/**
- * /*
- * Portfolio
- *
- * @format
- */
-
 .mi-portfolio {
+  height: 100%;
+  padding: 22px;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  background: lighten($color-bg-body, 3%);
   transition: $transition;
-  visibility: hidden;
-  opacity: 0;
 
-  &-image {
-    display: block;
-    position: relative;
+  &-visual {
+    aspect-ratio: 16 / 9;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: linear-gradient(135deg, lighten($color-bg-body, 8%), lighten($color-bg-body, 16%));
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 15px;
-      top: 15px;
-      height: calc(100% - 30px);
-      width: calc(100% - 30px);
-      background: rgba(#ffffff, 0.9);
-      transition: $transition;
-      transform: scaleX(0);
-      transform-origin: 0;
+    svg {
+      width: 48px;
+      height: 48px;
+      color: $color-theme;
+      stroke-width: 1.5;
     }
 
-    img {
-      width: 100%;
-    }
-
-    ul {
-      margin-bottom: 0;
-      padding-left: 0;
-      position: absolute;
-      left: 0;
-      top: 50%;
-      text-align: center;
-      width: 100%;
-      transform: translateY(-50%);
-      visibility: hidden;
-      opacity: 0;
-      margin-top: 30px;
-      transition: all 0.4s ease-in-out 0.2s;
-
-      li {
-        list-style: none;
-        display: inline-block;
-        margin: 0 7px;
-
-        a,
-        button {
-          display: inline-block;
-          height: 45px;
-          width: 45px;
-          padding: 5px 0;
-          vertical-align: middle;
-          text-align: center;
-          line-height: 1;
-          background: $color-body;
-          color: #ffffff;
-          border: 1px solid $color-body;
-          border-radius: 100px;
-          outline: none;
-          font-size: 1.25rem;
-          transition: $transition;
-
-          svg {
-            height: 100%;
-          }
-
-          &:hover {
-            background: $color-theme;
-            border-color: $color-theme;
-          }
-        }
-      }
-    }
+    &-payments { background: linear-gradient(135deg, rgba($color-theme, .18), lighten($color-bg-body, 12%)); }
+    &-data { background: linear-gradient(135deg, rgba(#4f9da6, .2), lighten($color-bg-body, 12%)); }
+    &-analytics { background: linear-gradient(135deg, rgba(#a68ad8, .2), lighten($color-bg-body, 12%)); }
+    &-delivery { background: linear-gradient(135deg, rgba(#df9a62, .2), lighten($color-bg-body, 12%)); }
   }
 
   h5 {
+    margin: 20px 0 8px;
     color: $color-heading;
-    margin-top: 15px;
-    margin-bottom: 0;
     font-weight: 700;
-
-    a {
-      color: #ffffff;
-      transition: $transition;
-
-      &:hover {
-        color: $color-theme;
-      }
-    }
   }
 
-  h6 {
+  p {
+    min-height: 5.5em;
+    margin: 0 0 16px;
     color: $color-body;
-    margin-bottom: 0;
+    line-height: 1.7;
   }
 
-  &:hover &-image {
-    &::before {
-      transform: scaleX(1);
-    }
+  &-link {
+    color: $color-theme;
+    text-underline-offset: 4px;
+  }
 
-    ul {
-      visibility: visible;
-      opacity: 1;
-      margin-top: 0;
-    }
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-theme;
   }
 
   &.mi-portfolio-visible {

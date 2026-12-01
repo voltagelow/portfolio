@@ -4,17 +4,16 @@ const database = {
   information: {
     name: "Shubham Joshi",
     aboutContent:
-      "I am a full stack developer. Currently working as tech lead for a renowned austrakian banking service .I have experience in building scalable application , deploying and managing",
-    age: 31,
+      "I build scalable applications and data platforms for financial services. My experience spans cloud infrastructure, backend engineering, big data, and delivery. I currently work at ANZ as a Full Stack Engineer.",
     phone: "",
     nationality: "Indian",
     language: "English, Hindi",
     email: "joshi.shubham82@yahoo.com",
-    address: "201 , SJ Enclave , CV Raman Nagar, bangalore, 560075",
+    address: "Bangalore, India",
     freelanceStatus: "Available",
     socialLinks: {
-      facebook: "https://facebook.com",
-      twitter: "https://twitter.com",
+      facebook: "",
+      twitter: "",
       pinterest: "",
       behance: "",
       linkedin: "https://www.linkedin.com/in/shubham-joshi92/",
@@ -28,35 +27,20 @@ const database = {
   },
   services: [
     {
-      title: "Full Stack Engineer",
+      title: "Full Stack Engineering",
       icon: "code",
-      details:
-        "",
+      details: "Build and maintain applications, APIs, and backend services.",
     },
     {
-      title: "Web Development",
-      icon: "website",
-      details:
-        "",
-    },
-    {
-      title: "Big Data",
+      title: "Data Engineering",
       icon: "files",
-      details:
-        "",
+      details: "Design batch and streaming pipelines for analytics and data products.",
     },
     {
-      title: "One on One Interview Prep",
-      icon: "handshake",
-      details:
-        "",
+      title: "Cloud & Delivery",
+      icon: "website",
+      details: "Ship and operate cloud applications with CI/CD and container platforms.",
     },
-    {
-      title: "Portfolio/CV building",
-      icon: "empty-file",
-      details:
-        "",
-    }
   ],
   reviews: [
     {
@@ -108,184 +92,27 @@ const database = {
   portfolios: [
     {
       id: 1,
-      title: "T-shirt Mockup",
-      subtitle: "A beautiful t-shirt mockup.",
-      imageUrl: "/images/portfolio-image-1.jpg",
-      largeImageUrl: ["/images/portfolio-image-1-lg.jpg"],
-      url: "https://dribbble.com",
+      category: "payments",
+      title: "Banking Payment Platform",
+      subtitle: "Backend and Hadoop components for an internal payment application, with PySpark batch processing, Oozie orchestration, SAML/ADFS authentication, and Kubernetes deployment.",
     },
     {
       id: 2,
-      title: "Coffee Mug",
-      subtitle: "Awesome coffee mug design.",
-      imageUrl: "/images/portfolio-image-4.jpg",
-      largeImageUrl: [
-        "/images/portfolio-image-4-lg.jpg",
-        "/images/portfolio-image-4-lg2.jpg",
-      ],
-      url: "https://facebook.com",
+      category: "data",
+      title: "Cloud Data Platform",
+      subtitle: "ETL workflows with Apache NiFi and AWS Lambda APIs backed by DynamoDB and Athena for a customer engagement platform.",
     },
     {
       id: 3,
-      title: "Tea & Coffee Mug",
-      subtitle: "Beautiful mug with logo.",
-      imageUrl: "/images/portfolio-image-2.jpg",
-      url: "https://pinterest.com",
+      category: "analytics",
+      title: "Credit Analytics & Machine Learning",
+      subtitle: "Streaming and batch data pipelines, feature engineering, and credit-risk models using Apache Beam, Airflow, Spark, H2O AI, and Python.",
     },
     {
       id: 4,
-      title: "Pen Holder",
-      subtitle: "A pen holder with beautiful design.",
-      imageUrl: "/images/portfolio-image-3.jpg",
-      largeImageUrl: ["/images/portfolio-image-3-lg.jpg"],
-      url: "#",
-    },
-    {
-      id: 5,
-      title: "Mug",
-      subtitle: "Mug with awesome style",
-      imageUrl: "/images/portfolio-image-5.jpg",
-      largeImageUrl: ["/images/portfolio-image-5-lg.jpg"],
-    },
-    {
-      id: 6,
-      title: "Pendrive",
-      subtitle: "Free pendrive mockup design.",
-      imageUrl: "/images/portfolio-image-6.jpg",
-      largeImageUrl: ["/images/portfolio-image-6-lg.jpg"],
-    },
-    {
-      id: 7,
-      title: "Beautiful Pendrive",
-      subtitle: "Pendrive with great design & flexible.",
-      imageUrl: "/images/portfolio-image-7.jpg",
-      largeImageUrl: ["/images/portfolio-image-7-lg.jpg"],
-      url: "https://twitter.com",
-    },
-    {
-      id: 8,
-      title: "Sticker",
-      subtitle: "Clip sticker mockup design.",
-      imageUrl: "/images/portfolio-image-8.jpg",
-      largeImageUrl: ["/images/portfolio-image-8-lg.jpg"],
-    },
-    {
-      id: 9,
-      title: "Packet",
-      subtitle: "Beautiful packet & product design.",
-      imageUrl: "/images/portfolio-image-9.jpg",
-      largeImageUrl: ["/images/portfolio-image-9-lg.jpg"],
-    },
-    {
-      id: 10,
-      title: "Pen Holder",
-      subtitle: "A pen holder with beautiful design.",
-      imageUrl: "/images/portfolio-image-3.jpg",
-      largeImageUrl: ["/images/portfolio-image-3-lg.jpg"],
-      url: "#",
-    },
-    {
-      id: 11,
-      title: "Coffee Mug",
-      subtitle: "Awesome coffee mug design.",
-      imageUrl: "/images/portfolio-image-4.jpg",
-      largeImageUrl: [
-        "/images/portfolio-image-4-lg.jpg",
-        "/images/portfolio-image-4-lg2.jpg",
-      ],
-      url: "https://facebook.com",
-    },
-    {
-      id: 12,
-      title: "Tea & Coffee Mug",
-      subtitle: "Beautiful mug with logo.",
-      imageUrl: "/images/portfolio-image-2.jpg",
-      url: "https://pinterest.com",
-    },
-    {
-      id: 13,
-      title: "T-shirt Mockup",
-      subtitle: "A beautiful t-shirt mockup.",
-      imageUrl: "/images/portfolio-image-1.jpg",
-      largeImageUrl: ["/images/portfolio-image-1-lg.jpg"],
-      url: "https://dribbble.com",
-    },
-    {
-      id: 14,
-      title: "Mug",
-      subtitle: "Mug with awesome style",
-      imageUrl: "/images/portfolio-image-5.jpg",
-      largeImageUrl: ["/images/portfolio-image-5-lg.jpg"],
-    },
-    {
-      id: 15,
-      title: "Pendrive",
-      subtitle: "Free pendrive mockup design.",
-      imageUrl: "/images/portfolio-image-6.jpg",
-      largeImageUrl: ["/images/portfolio-image-6-lg.jpg"],
-    },
-    {
-      id: 16,
-      title: "Beautiful Pendrive",
-      subtitle: "Pendrive with great design & flexible.",
-      imageUrl: "/images/portfolio-image-7.jpg",
-      largeImageUrl: ["/images/portfolio-image-7-lg.jpg"],
-      url: "https://twitter.com",
-    },
-    {
-      id: 17,
-      title: "Sticker",
-      subtitle: "Clip sticker mockup design.",
-      imageUrl: "/images/portfolio-image-8.jpg",
-      largeImageUrl: ["/images/portfolio-image-8-lg.jpg"],
-    },
-    {
-      id: 18,
-      title: "Packet",
-      subtitle: "Beautiful packet & product design.",
-      imageUrl: "/images/portfolio-image-9.jpg",
-      largeImageUrl: ["/images/portfolio-image-9-lg.jpg"],
-    },
-    {
-      id: 19,
-      title: "T-shirt Mockup",
-      subtitle: "A beautiful t-shirt mockup.",
-      imageUrl: "/images/portfolio-image-1.jpg",
-      largeImageUrl: ["/images/portfolio-image-1-lg.jpg"],
-      url: "https://dribbble.com",
-    },
-    {
-      id: 20,
-      title: "Coffee Mug",
-      subtitle: "Awesome coffee mug design.",
-      imageUrl: "/images/portfolio-image-4.jpg",
-      largeImageUrl: [
-        "/images/portfolio-image-4-lg.jpg",
-        "/images/portfolio-image-4-lg2.jpg",
-      ],
-      url: "https://facebook.com",
-    },
-    {
-      id: 21,
-      title: "Tea & Coffee Mug",
-      subtitle: "Beautiful mug with logo.",
-      imageUrl: "/images/portfolio-image-2.jpg",
-      url: "https://pinterest.com",
-    },
-    {
-      id: 22,
-      title: "Pen Holder",
-      subtitle: "A pen holder with beautiful design.",
-      imageUrl: "/images/portfolio-image-3.jpg",
-      largeImageUrl: ["/images/portfolio-image-3-lg.jpg"],
-      url: "#",
-    },
-    {
-      id: 23,
-      title: "Mug",
-      subtitle: "Mug with awesome style",
-      imageUrl: "/images/portfolio-image-5.jpg",
-      largeImageUrl: ["/images/portfolio-image-5-lg.jpg"],
+      category: "delivery",
+      title: "DevOps Automation",
+      subtitle: "Deployment automation, monitoring, serverless services, and reporting pipelines across Ansible, AWS, Kibana, Metabase, and Nginx.",
     },
   ],
   experience: {
@@ -362,47 +189,17 @@ const database = {
           "CGPA : 7.8",
       }
     ],
-    courses:[
-      {
-        id:1,
-        year: "2018-2020",
-        coursename: "GCP - Professional Data Engineer",
-        details: ""
-      },
-      {
-        id:2,
-        year: "2015-2016",
-        coursename: "Internship @ S&P Global",
-        details: ""
-      }
-    ]
-    ,
+    courses: [],
   },
-  blogs: [
-    {
-      id: 1,
-      title: "Understanding Kubernetes",
-      featuredImage: "/images/kubernetes.jpg",
-      filesource: "../../blog/kubernetes.md",
-      createDay: "20",
-      createMonth: "August",
-      createYear: "2024",
-    },
-    {
-      id: 2,
-      title: "Installing NodeJS on your device.",
-      featuredImage: "/images/nodejs.jpg",
-      filesource: "../../blog/installing-nodejs-on-your-device.md",
-      createDay: "19",
-      createMonth: "August",
-      createYear: "2024",
-    }
-   ,
-  ],
+  blogs: [],
   contactInfo: {
     phoneNumbers: ["+918447082238"],
     emailAddress: ["joshi.shubham82@yahoo.com"],
-    address: "201 , SJ Enclave , CV Raman Nagar, bangalore, 560075",
+    socialLinks: {
+      github: "https://github.com/voltagelow",
+      linkedin: "https://www.linkedin.com/in/shubham-joshi92/",
+    },
+    address: "Bangalore, India",
   },
 };
 

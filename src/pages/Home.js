@@ -1,12 +1,14 @@
 import axios from "axios";
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useContext, useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import Layout from "../components/Layout";
 import Particle from "../components/Particle";
 import Socialicons from "../components/Socialicons";
 import Spinner from "../components/Spinner";
+import ThemeContext from "../components/ThemeContext";
 
-function Home({ lightMode }) {
+function Home() {
+  const lightMode = useContext(ThemeContext);
   const [information, setInformation] = useState("");
 
   useEffect(() => {
@@ -18,10 +20,10 @@ function Home({ lightMode }) {
   return (
     <Layout>
       <Helmet>
-        <title>Home </title>
+          <title>Shubham Joshi | Full Stack Engineer</title>
         <meta
           name="description"
-          content=" Homepage"
+            content="Shubham Joshi is a full stack engineer building scalable applications and data platforms for financial services."
         />
       </Helmet>
       <Suspense fallback={<Spinner />}>

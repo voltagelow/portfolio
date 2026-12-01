@@ -15,37 +15,37 @@ function Socialicons(props){
   return (
     <ul className={props.bordered ? 'mi-socialicons mi-socialicons-bordered' : 'mi-socialicons'}>
       {!socialLinks.facebook ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.facebook}>
+        <a aria-label="Facebook" rel="noopener noreferrer" target="_blank" href={socialLinks.facebook}>
           <LineIcon name="facebook"/>
         </a>
       </li>}
       {!socialLinks.twitter ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.twitter}>
+        <a aria-label="Twitter" rel="noopener noreferrer" target="_blank" href={socialLinks.twitter}>
           <LineIcon name="twitter"/>
         </a>
       </li>}
       {!socialLinks.pinterest ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.pinterest}>
+        <a aria-label="Pinterest" rel="noopener noreferrer" target="_blank" href={socialLinks.pinterest}>
           <LineIcon name="pinterest"/>
         </a>
       </li>}
       {!socialLinks.behance ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.behance}>
+        <a aria-label="Behance" rel="noopener noreferrer" target="_blank" href={socialLinks.behance}>
           <LineIcon name="behance"/>
         </a>
       </li>}
       {!socialLinks.linkedin ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.linkedin}>
+        <a aria-label="LinkedIn" rel="noopener noreferrer" target="_blank" href={socialLinks.linkedin}>
           <LineIcon name="linkedin"/>
         </a>
       </li>}
       {!socialLinks.dribbble ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.dribbble}>
+        <a aria-label="Dribbble" rel="noopener noreferrer" target="_blank" href={socialLinks.dribbble}>
           <LineIcon name="dribbble"/>
         </a>
       </li>}
       {!socialLinks.github ? null : <li>
-        <a rel="noopener noreferrer" target="_blank" href={socialLinks.github}>
+        <a aria-label="GitHub" rel="noopener noreferrer" target="_blank" href={socialLinks.github}>
           <LineIcon name="github"/>
         </a>
       </li>}

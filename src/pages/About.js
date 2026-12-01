@@ -39,9 +39,7 @@ function About() {
     ],
   };
 
-  const handleToggler = (event) => {
-    setToggler(!toggler);
-  };
+  const handleToggler = () => setToggler((current) => !current);
 
   useEffect(() => {
     axios.get("/api/information").then((response) => {
@@ -58,10 +56,10 @@ function About() {
   return (
     <Layout>
       <Helmet>
-        <title>About </title>
+        <title>About | Shubham Joshi</title>
         <meta
           name="description"
-          content="About Page"
+          content="Full stack engineering, data platforms, cloud delivery, and selected experience from Shubham Joshi."
         />
       </Helmet>
       <Suspense fallback={<Spinner />}>
@@ -74,8 +72,8 @@ function About() {
                   <Image
                     src={information.aboutImage}
                     loader="/images/about-image-placeholder.png"
-                    alt="aboutimage"
-                    onClick={() => handleToggler(!toggler)}
+                    alt="Portrait of Shubham Joshi"
+                    onClick={handleToggler}
                   />
                   <span className="mi-about-image-icon">
                     <Icon.ZoomIn />
@@ -91,18 +89,11 @@ function About() {
                   <h3>
                     I am <span className="color-theme">{information.name}</span>
                   </h3>
-                  <p>
-                  I am a full stack developer. Currently working as tech lead for a renowned austrakian banking service .I have experience in building scalable application , deploying and managing.
-                  </p>
+                  <p>{information.aboutContent}</p>
                   <ul>
                     {!information.name ? null : (
                       <li>
                         <b>Full Name</b> {information.name}
-                      </li>
-                    )}
-                    {!information.age ? null : (
-                      <li>
-                        <b>Age</b> {information.age} Years
                       </li>
                     )}
                     {!information.phone ? null : (

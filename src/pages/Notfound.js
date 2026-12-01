@@ -11,7 +11,7 @@ function Notfound() {
         <title>404</title>
         <meta
           name="description"
-          content="Not Found Page"
+          content="The page you requested could not be found."
         />
       </Helmet>
       <Suspense fallback={<Spinner />}>

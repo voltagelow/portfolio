@@ -73,3 +73,15 @@
     }
   }
 }
+
+.mi-empty-state {
+  padding: 24px;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  color: $color-body;
+
+  a {
+    color: $color-theme;
+    text-underline-offset: 4px;
+  }
+}

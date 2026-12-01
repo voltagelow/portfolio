@@ -8,9 +8,8 @@ function Header() {
   const [information, setInformation] = useState("");
   const [navigationToggler, setNavigationToggler] = useState(false);
 
-  const handleNavigationToggler = () => {
-    setNavigationToggler(!navigationToggler);
-  };
+  const handleNavigationToggler = () => setNavigationToggler((current) => !current);
+  const closeNavigation = () => setNavigationToggler(false);
 
   useEffect(() => {
     axios.get("/api/information").then((response) => {
@@ -19,8 +18,15 @@ function Header() {
   }, []);
 
   return (
-    <nav className={navigationToggler ? "mi-header is-visible" : "mi-header"}>
-      <button onClick={handleNavigationToggler} className="mi-header-toggler">
+    <nav className={navigationToggler ? "mi-header is-visible" : "mi-header"} aria-label="Main navigation">
+      <button
+        onClick={handleNavigationToggler}
+        className="mi-header-toggler"
+        type="button"
+        aria-label={navigationToggler ? "Close navigation" : "Open navigation"}
+        aria-expanded={navigationToggler}
+        aria-controls="primary-navigation"
+      >
         {!navigationToggler ? (
           <LineIcon name="menu" />
         ) : (
@@ -38,49 +44,41 @@ function Header() {
           </Link>
         </div>
 
-        <ul className="mi-header-menu">
+        <ul id="primary-navigation" className="mi-header-menu">
           <li>
-            <NavLink to="/" end>
+            <NavLink to="/" end onClick={closeNavigation}>
               <span>Home</span>
             </NavLink>
           </li>
           <li>
-            <NavLink to="/about">
+            <NavLink to="/about" onClick={closeNavigation}>
               <span>About</span>
             </NavLink>
           </li>
           <li>
-            <NavLink to="/resume">
+            <NavLink to="/resume" onClick={closeNavigation}>
               <span>Resume</span>
             </NavLink>
           </li>
           <li>
-            <NavLink to="/portfolios">
+            <NavLink to="/portfolios" onClick={closeNavigation}>
               <span>Portfolios</span>
             </NavLink>
           </li>
           <li>
-            <NavLink to="/blogs">
+            <NavLink to="/blogs" onClick={closeNavigation}>
               <span>Blogs</span>
             </NavLink>
           </li>
           <li>
-            <NavLink to="/contact">
+            <NavLink to="/contact" onClick={closeNavigation}>
               <span>Contact</span>
             </NavLink>
           </li>
         </ul>
         <p className="mi-header-copyright">
           &copy; {new Date().getFullYear()}{" "}
-          <b>
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              href=""
-            >
-              Shubham's Portfolio template
-            </a>
-          </b>
+          <b>Shubham Joshi</b>
         </p>
       </div>
     </nav>

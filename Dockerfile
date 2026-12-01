@@ -1,20 +1,15 @@
-# Use an official Node.js runtime as the base image
-FROM node:alpine
+FROM node:20-alpine AS build
 
-# Set the working directory in the container
 WORKDIR /app
-
-# Copy package.json and package-lock.json to the container
 COPY package*.json ./
+RUN npm ci
 
-# Install dependencies
-RUN npm install
-
-# Copy the rest of the application code to the container
 COPY . .
-
-# Build the React app
+ENV NODE_OPTIONS=--openssl-legacy-provider
 RUN npm run build
 
-# Set the command to run the production build of the React app
-CMD ["npm", "start"]
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/build /usr/share/nginx/html
+
+EXPOSE 80

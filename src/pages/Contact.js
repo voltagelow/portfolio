@@ -10,6 +10,7 @@ function Contact() {
   const [phoneNumbers, setPhoneNumbers] = useState([]);
   const [emailAddress, setEmailAddress] = useState([]);
   const [address, setAddress] = useState([]);
+  const [socialLinks, setSocialLinks] = useState({});
   const [formdata, setFormdata] = useState({
     name: "",
     email: "",
@@ -35,18 +36,25 @@ function Contact() {
       setMessage("Message is required");
     } else {
       setError(false);
-      setMessage("You message has been sent!!!");
+      const recipient = emailAddress[0];
+      if (!recipient) {
+        setError(true);
+        setMessage("Email contact details are not available right now. Please try again later.");
+        return;
+      }
+      const body = `From: ${formdata.name} <${formdata.email}>\n\n${formdata.message}`;
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(formdata.subject)}&body=${encodeURIComponent(body)}`;
+      setMessage("Your email app should open with this message ready to send.");
     }
   };
   const handleChange = (event) => {
-    setFormdata({
-      ...formdata,
+    setFormdata((current) => ({
+      ...current,
       [event.currentTarget.name]: event.currentTarget.value,
-    });
+    }));
   };
   const numberFormatter = (number) => {
-    const phnNumber = number;
-    return phnNumber;
+    return `tel:${number.replace(/[^+\d]/g, "")}`;
   };
 
   const handleAlerts = () => {
@@ -64,16 +72,17 @@ function Contact() {
       setPhoneNumbers(response.data.phoneNumbers);
       setEmailAddress(response.data.emailAddress);
       setAddress(response.data.address);
+      setSocialLinks(response.data.socialLinks || {});
     });
   }, []);
 
   return (
     <Layout>
       <Helmet>
-        <title>Contact </title>
+        <title>Contact | Shubham Joshi</title>
         <meta
           name="description"
-          content="Contact Page"
+          content="Contact Shubham Joshi about full stack engineering, data platforms, and cloud delivery."
         />
       </Helmet>
       <Suspense fallback={<Spinner />}>
@@ -99,6 +108,8 @@ function Contact() {
                         name="name"
                         id="contact-form-name"
                         value={formdata.name}
+                        autoComplete="name"
+                        required
                       />
                     </div>
                     <div className="mi-form-field">
@@ -107,10 +118,12 @@ function Contact() {
                       </label>
                       <input
                         onChange={handleChange}
-                        type="text"
+                        type="email"
                         name="email"
                         id="contact-form-email"
                         value={formdata.email}
+                        autoComplete="email"
+                        required
                       />
                     </div>
                     <div className="mi-form-field">
@@ -123,6 +136,7 @@ function Contact() {
                         name="subject"
                         id="contact-form-subject"
                         value={formdata.subject}
+                        required
                       />
                     </div>
                     <div className="mi-form-field">
@@ -136,6 +150,7 @@ function Contact() {
                         cols="30"
                         rows="6"
                         value={formdata.message}
+                        required
                       ></textarea>
                     </div>
                     <div className="mi-form-field">
@@ -144,12 +159,12 @@ function Contact() {
                       </button>
                     </div>
                   </form>
-                  {handleAlerts()}
+                  <div aria-live="polite">{handleAlerts()}</div>
                 </div>
               </div>
               <div className="col-lg-6">
                 <div className="mi-contact-info">
-                  {!phoneNumbers ? null : (
+                  {!phoneNumbers.length ? null : (
                     <div className="mi-contact-infoblock">
                       <span className="mi-contact-infoblock-icon">
                         <Icon.Phone />
@@ -166,7 +181,7 @@ function Contact() {
                       </div>
                     </div>
                   )}
-                  {!emailAddress ? null : (
+                  {!emailAddress.length ? null : (
                     <div className="mi-contact-infoblock">
                       <span className="mi-contact-infoblock-icon">
                         <Icon.Mail />
@@ -181,7 +196,7 @@ function Contact() {
                       </div>
                     </div>
                   )}
-                  {!phoneNumbers ? null : (
+                  {!address ? null : (
                     <div className="mi-contact-infoblock">
                       <span className="mi-contact-infoblock-icon">
                         <Icon.MapPin />
@@ -189,6 +204,16 @@ function Contact() {
                       <div className="mi-contact-infoblock-content">
                         <h6>Address</h6>
                         <p>{address}</p>
+                      </div>
+                    </div>
+                  )}
+                  {(socialLinks.github || socialLinks.linkedin) && (
+                    <div className="mi-contact-infoblock">
+                      <span className="mi-contact-infoblock-icon"><Icon.Link /></span>
+                      <div className="mi-contact-infoblock-content">
+                        <h6>Professional profiles</h6>
+                        {socialLinks.github && <p><a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a></p>}
+                        {socialLinks.linkedin && <p><a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></p>}
                       </div>
                     </div>
                   )}

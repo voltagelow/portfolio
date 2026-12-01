@@ -1,55 +1,27 @@
-import FsLightbox from "fslightbox-react";
-import React, { useState } from "react";
+import React from "react";
 import * as Icon from "react-feather";
-import { Image } from "./common/Image";
+import { Link } from "react-router-dom";
+
+const projectIcons = {
+  payments: Icon.CreditCard,
+  data: Icon.Database,
+  analytics: Icon.Activity,
+  delivery: Icon.Server,
+};
 
 function Portfolio(props) {
-  const [toggler, setToggler] = useState(false);
-  const { title, subtitle, imageUrl, largeImageUrl, url } = props.content;
-
-  const handleToggler = (value) => {
-    setToggler(value);
-  };
+  const { category, title, subtitle } = props.content;
+  const ProjectIcon = projectIcons[category] || Icon.Layers;
 
   return (
-    <div className="mi-portfolio mi-portfolio-visible">
-      <div className="mi-portfolio-image">
-        <Image
-          src={imageUrl}
-          loader="/images/portfolio-image-placeholder.png"
-          alt={title}
-        />
-        <ul>
-          {!largeImageUrl ? null : (
-            <li>
-              <button onClick={() => handleToggler(!toggler)}>
-                <Icon.ZoomIn />
-              </button>
-            </li>
-          )}
-          {url ? (
-            <li>
-              <a rel="noopener noreferrer" target="_blank" href={url}>
-                <Icon.Link />
-              </a>
-            </li>
-          ) : null}
-        </ul>
+    <article className="mi-portfolio mi-portfolio-visible">
+      <div className={`mi-portfolio-visual mi-portfolio-visual-${category}`} aria-hidden="true">
+        <ProjectIcon />
       </div>
-      {!url ? (
-        <h5>{title}</h5>
-      ) : (
-        <h5>
-          <a rel="noopener noreferrer" target="_blank" href={url}>
-            {title}
-          </a>
-        </h5>
-      )}
-      {subtitle ? <h6>{subtitle}</h6> : null}
-      {!largeImageUrl ? null : (
-        <FsLightbox toggler={toggler} sources={largeImageUrl} />
-      )}
-    </div>
+      <h5>{title}</h5>
+      <p>{subtitle}</p>
+      <Link to="/contact" className="mi-portfolio-link">Discuss a similar project</Link>
+    </article>
   );
 }
 
