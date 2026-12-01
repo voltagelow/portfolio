@@ -11,24 +11,39 @@ const out = (...p) => path.join(root, "public", ...p);
 const NAVY = "#10121b";
 const TEAL = "#2dd4bf";
 
-// Headshot: crop region is in source-image pixels (4:5 portrait).
-// When you replace assets-src/headshot-source.jpg, adjust `crop` so the face
-// sits roughly one third from the top with some headroom.
-const headshot = {
-  src: "assets-src/headshot-source.jpg",
-  name: "headshot",
-  crop: { left: 410, top: 110, width: 1480, height: 1850 },
-  widths: [480, 800, 1200],
-};
+// Photos: `crop` is in source-image pixels and should be 4:5 (portrait).
+// The sources are ~590px wide, so widths never exceed the crop width (no
+// upscaling). When you get higher-resolution originals, replace the files in
+// assets-src/, update `crop`, add larger widths (e.g. 800, 1200) here and in
+// content_option.js, then run `npm run images`.
+const photos = [
+  {
+    src: "assets-src/headshot-source.png",
+    name: "headshot",
+    crop: { left: 6, top: 24, width: 578, height: 722 },
+    widths: [420, 578],
+  },
+  {
+    src: "assets-src/about-source.png",
+    name: "about",
+    crop: { left: 6, top: 16, width: 566, height: 707 },
+    widths: [400, 566],
+  },
+];
+const headshot = photos[0];
 
-async function buildHeadshot() {
+async function buildPhotos() {
   await fs.mkdir(out("images"), { recursive: true });
-  const base = sharp(path.join(root, headshot.src)).rotate().extract(headshot.crop);
-  for (const w of headshot.widths) {
-    const img = base.clone().resize({ width: w });
-    await img.clone().avif({ quality: 55, effort: 6 }).toFile(out("images", `${headshot.name}-${w}.avif`));
-    await img.clone().webp({ quality: 78 }).toFile(out("images", `${headshot.name}-${w}.webp`));
-    await img.clone().jpeg({ quality: 80, mozjpeg: true }).toFile(out("images", `${headshot.name}-${w}.jpg`));
+  for (const photo of photos) {
+    const base = sharp(path.join(root, photo.src)).rotate().removeAlpha().extract(photo.crop);
+    for (const w of photo.widths) {
+      // A light sharpen restores some crispness lost in the screenshots.
+      const img = base.clone().resize({ width: w }).sharpen({ sigma: 0.6 });
+      const file = (ext) => out("images", `${photo.name}-${w}.${ext}`);
+      await img.clone().avif({ quality: 60, effort: 6 }).toFile(file("avif"));
+      await img.clone().webp({ quality: 82 }).toFile(file("webp"));
+      await img.clone().jpeg({ quality: 84, mozjpeg: true }).toFile(file("jpg"));
+    }
   }
 }
 
@@ -74,6 +89,7 @@ async function buildSocialCard() {
   const photoW = 420;
   const photo = await sharp(path.join(root, headshot.src))
     .rotate()
+    .removeAlpha()
     .extract(headshot.crop)
     .resize({ width: photoW, height: H, fit: "cover", position: "top" })
     .toBuffer();
@@ -103,7 +119,7 @@ async function buildSocialCard() {
     .toFile(out("og-image.jpg"));
 }
 
-await buildHeadshot();
+await buildPhotos();
 await buildIcons();
 await buildSocialCard();
 console.log("Images generated in public/");
