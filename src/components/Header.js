@@ -35,13 +35,12 @@ function Header() {
       </button>
       <div className="mi-header-inner">
         <div className="mi-header-image">
-          <Link className="mi-header-brand" to="/" onClick={closeNavigation}>
+          <Link to="/">
             <Image
               src={information.brandImage}
               placeholder="/images/about-image-placeholder.png"
-              alt=""
+              alt="brandimage"
             />
-            <span>Shubham Joshi<small>Full Stack Engineer</small></span>
           </Link>
         </div>
 
