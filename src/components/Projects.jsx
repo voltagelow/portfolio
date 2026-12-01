@@ -1,9 +1,16 @@
-import { FiCloud, FiCreditCard, FiExternalLink, FiGithub, FiTerminal, FiTrendingUp } from "react-icons/fi";
+import { FiCloud, FiCpu, FiCreditCard, FiDatabase, FiExternalLink, FiGithub, FiTerminal, FiTrendingUp } from "react-icons/fi";
 import { projects } from "../content_option";
 import Section from "./Section";
 import { TodoText, isTodo } from "./Todo";
 
-const icons = { payments: FiCreditCard, cloud: FiCloud, analytics: FiTrendingUp, devops: FiTerminal };
+const icons = {
+  payments: FiCreditCard,
+  cloud: FiCloud,
+  analytics: FiTrendingUp,
+  devops: FiTerminal,
+  ai: FiCpu,
+  data: FiDatabase,
+};
 const show = (value) => value && (!isTodo(value) || import.meta.env.DEV);
 
 function Cover({ project }) {
@@ -34,14 +41,17 @@ export default function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Selected work"
-      intro="Production systems across payments, customer engagement, credit analytics and platform automation."
+      intro="Recent work in banking and payments at ANZ, plus earlier data and machine learning platforms."
     >
       <div className="projects__grid">
         {projects.map((project) => (
-          <article key={project.title} className="card project" data-reveal>
+          <article key={project.title} className={`card project${project.featured ? " project--featured" : ""}`} data-reveal>
             <Cover project={project} />
             <div className="project__body">
-              {project.company && <p className="project__company mono">{project.company}</p>}
+              <p className="project__meta">
+                {project.company && <span className="project__company mono">{project.company}</span>}
+                {project.status && <span className="badge">{project.status}</span>}
+              </p>
               <h3>{project.title}</h3>
               <dl className="project__story">
                 {[["Problem", project.problem], ["Solution", project.solution], ["Impact", project.impact]]

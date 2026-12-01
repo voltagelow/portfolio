@@ -725,3 +725,52 @@
 .site-footer a:hover {
   color: var(--text);
 }
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  padding: 2px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 500 0.6875rem/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Featured project spans the full row; cover sits beside the text on wide screens */
+@media (min-width: 760px) {
+  .project--featured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .project--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .project--featured .project__cover,
+  .project--featured .project__image {
+    height: 100%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .project--featured .project__cover svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .project--featured .project__body {
+    padding: 36px 40px;
+  }
+}
