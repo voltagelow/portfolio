@@ -165,47 +165,40 @@ const experience = [
 // `links` is optional: [{ label: "Live", href: "..." }, { label: "GitHub", href: "..." }].
 const projects = [
   {
-    title: "Banking Payment Platform",
-    company: "ANZ", // TODO: confirm this project belongs to ANZ
+    title: "Customer Refund Platform",
+    company: "Banking",
+    status: "In progress",
+    featured: true,
     icon: "payments",
-    problem: "TODO: one sentence on the problem. What was manual, slow, risky or missing before this platform?",
+    problem:
+      "Customers owed remediation refunds went through a third-party survey platform owned by another team, plus a manual, file-based process. It was slow, carried licence costs, and left the bank with limited control over security and the customer experience.",
     solution:
-      "Backend and Hadoop components for an internal payment application, with PySpark batch processing, Oozie orchestration, SAML/ADFS authentication and Kubernetes deployment.",
-    impact: "TODO: a measurable result, e.g. volume processed, time saved, or reduction in manual effort.",
-    tech: ["Java", "Spring Boot", "PySpark", "Hadoop", "Oozie", "SAML / ADFS", "Kubernetes"],
+      "I'm leading the build end to end: a secure online portal where customers verify their identity with a one-time code and claim their refund, with bank details checked live through Confirmation of Payee. An internal portal lets bankers search customers, review submissions and audit activity, and submissions flow to the bank's payments platform through events instead of files.",
+    impact:
+      "Brings the whole refund journey in-house: faster turnaround for customers, no third-party licence cost, and stronger security and easier customisation now that the bank controls every step.",
+    tech: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "AWS ECS Fargate", "CloudFront", "KMS", "EventBridge", "SQS", "Terraform", "GitHub Actions"],
     links: [],
   },
   {
-    title: "Customer Engagement Data Platform",
-    company: "Capgemini Invent", // TODO: confirm (previously listed with SessionM)
-    icon: "cloud",
-    problem: "TODO: one sentence on the problem this platform solved for the customer engagement product.",
+    title: "AI-Assisted Engineering Standards",
+    company: "Banking",
+    icon: "ai",
+    problem: "AI coding assistants produce inconsistent, hard-to-review code without guardrails.",
     solution:
-      "Large-scale ETL workflows with Apache NiFi, and scalable AWS Lambda APIs backed by DynamoDB and Athena.",
-    impact: "TODO: a measurable result, e.g. records per day, latency, or data sources integrated.",
-    tech: ["Apache NiFi", "AWS Lambda", "DynamoDB", "Athena", "Python"],
+      "Repository standards so AI assistants produce safe, reviewable code: shared agent instructions and reusable task skills, linting enforced in CI, locked dependencies and a reproducible dev container.",
+    impact: "TODO: how many engineers or repositories use it, and what improved?",
+    tech: ["GitHub Copilot", "uv", "Ruff", "Dev Containers", "GitHub Actions"],
     links: [],
   },
   {
     title: "Credit Analytics & ML",
-    company: "Hudson Data", // TODO: confirm
+    company: "Hudson Data",
     icon: "analytics",
     problem: "TODO: one sentence on the credit-risk or reporting problem.",
     solution:
-      "Streaming and batch data pipelines plus credit-risk models using Apache Beam, Airflow, Spark, H2O AI and Python APIs on Google App Engine.",
+      "Streaming and batch data pipelines plus credit-risk models using Apache Beam, Airflow, Spark, H2O and Python APIs on Google App Engine, with model monitoring (PSI, KS, IV, AUC).",
     impact: "TODO: a measurable result, e.g. model performance gain or turnaround time for credit reports.",
     tech: ["Apache Beam", "Airflow", "Spark", "H2O", "XGBoost", "Google App Engine"],
-    links: [],
-  },
-  {
-    title: "DevOps Automation",
-    company: "Overcart", // TODO: confirm
-    icon: "devops",
-    problem: "TODO: one sentence on the operational problem, e.g. manual deployments or rising cloud costs.",
-    solution:
-      "Deployment automation, observability, autoscaling, serverless services and reporting pipelines across Ansible, AWS, Kibana, Metabase and Nginx.",
-    impact: "TODO: a measurable result, e.g. deployment time, cost saved, or incidents reduced.",
-    tech: ["Ansible", "AWS", "Lambda", "Kibana", "Metabase", "Nginx"],
     links: [],
   },
 ];
